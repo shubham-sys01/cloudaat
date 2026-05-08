@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-bg text-text-primary font-body antialiased;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 100%),
+                #0B0D10;
+    min-height: 100vh;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-card backdrop-blur-md border border-border rounded-2xl;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  .glass-hover {
+    @apply transition-all duration-200 ease-out hover:bg-card-elevated hover:border-border-hover;
+    @apply hover:-translate-y-0.5;
+  }
+
+  .glass:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  .btn-primary {
+    @apply bg-btn-primary text-btn-primary-text px-6 py-3 rounded-xl font-medium;
+    @apply transition-all duration-200 ease-out hover:bg-btn-primary/90 hover:-translate-y-0.5;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2) 0%, rgba(0, 212, 255, 0.12) 100%);
+    box-shadow: 0 4px 12px rgba(0, 212, 255, 0.25);
+  }
+
+  .btn-secondary {
+    @apply bg-btn-secondary text-text-primary px-6 py-3 rounded-xl font-medium border border-border;
+    @apply transition-all duration-200 ease-out hover:bg-btn-secondary-hover hover:border-border-hover hover:-translate-y-0.5;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  .btn-secondary:hover {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.12) 100%);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
+  }
+
+  .input-field {
+    @apply bg-card border border-border px-4 py-3 rounded-xl text-text-primary placeholder-text-muted;
+    @apply transition-all duration-200 ease-out focus:outline-none focus:border-border-hover;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  .input-field:focus {
+    box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.2),
+                0 0 8px rgba(0, 212, 255, 0.1),
+                0 4px 16px rgba(0, 0, 0, 0.2);
+  }
+
+  .card-premium {
+    @apply glass glass-hover p-6 rounded-2xl;
+  }
+
+  .navbar {
+    @apply fixed top-0 left-0 right-0 z-50;
+    @apply bg-bg-secondary/80 backdrop-blur-md border-b border-border;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  .status-badge {
+    @apply px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .status-active {
+    @apply bg-green-500/20 text-green-400 border border-green-500/30;
+  }
+
+  .status-upcoming {
+    @apply bg-yellow-500/20 text-yellow-400 border border-yellow-500/30;
+  }
+
+  .status-completed {
+    @apply bg-gray-500/20 text-gray-400 border border-gray-500/30;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  .animate-stagger-1 {
+    animation: fadeUp 0.6s ease-out 0.1s forwards;
+  }
+
+  .animate-stagger-2 {
+    animation: fadeUp 0.6s ease-out 0.2s forwards;
+  }
+
+  .animate-stagger-3 {
+    animation: fadeUp 0.6s ease-out 0.3s forwards;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .glow-electric {
+    box-shadow: 0 0 8px rgba(0, 212, 255, 0.15);
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.15);
+  }
+}
